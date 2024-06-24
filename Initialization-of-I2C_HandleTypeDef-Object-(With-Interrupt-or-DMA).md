@@ -21,3 +21,4 @@ When shifting the variables inside I2C class, this initialization turns into
 `i2c.Init() [called in main, defined in class, is the same as MX_I2C1_Init] --->  HAL_I2C_Init [in stm32l4xx_hal_i2c.c] ---> HAL_I2C_MSPInit [in class definition]`
 
 
+Error_Handler is an empty function left to be defined by ourselves
