@@ -1,8 +1,8 @@
-**In order to use an I2C channel, we need to initialize the object referring to it in STM32CubeIDE.**
+In order to use an I2C channel, we need to initialize the object referring to it in STM32CubeIDE.
 
-**This object is typically declared as `I2C_HandleTypeDef hi2c1`.**
+This object is typically declared as `I2C_HandleTypeDef hi2c1`.
 
-**The STM32CubeIDE typically provides an initialization function `MX_I2C1_Init()`, initializing the modes of the class.**
+The STM32CubeIDE typically provides an initialization function `MX_I2C1_Init()`, initializing the modes of the class.
 
 
 The function `HAL_I2C_Init` inside the if statement is present in `stm32l4xx_hal_i2c.c` inside the driver folder and sets the callback functions, timing and a few other details for I2C. Following this it calls `HAL_I2C_MspInit`, which is where the GPIO, Interrupt/DMA configurations are set up. 
