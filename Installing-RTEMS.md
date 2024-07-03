@@ -18,18 +18,17 @@ and select all the options you want. Note, I was not able to select the linux re
 
 Once you are in, install the required packages listed in RTEMS documentation:
 
-The following packages are required on a fresh Archlinux 64bit installation:
+* The following packages are required on a fresh Archlinux 64bit installation:
 
-`pacman -S base-devel gdb xz unzip ncurses git zlib`
+* `pacman -S base-devel gdb xz unzip ncurses git zlib`
 
 **The following instructions to change texinfo seem to be outdated, as the AUR does not seem to have texinfo-legacy anymore and pacman does not let us uninstall texinfo without removing base-devel, which depends on it.  The installation proceeded successfully when ignoring this instruction.**
 
-Archlinux, by default installs texinfo-5 which is incompatible for building GCC 4.7 tree. You will have to obtain texinfo-legacy from AUR and provide a manual override:
+* Archlinux, by default installs texinfo-5 which is incompatible for building GCC 4.7 tree. You will have to obtain texinfo-legacy from AUR and provide a manual override:
 
-` pacman -R texinfo`
- `yaourt -S texinfo-legacy`
- `ln -s /usr/bin/makeinfo-4.13a /usr/bin/makeinfo`
-***
+* ` pacman -R texinfo`
+*  `yaourt -S texinfo-legacy`
+*  `ln -s /usr/bin/makeinfo-4.13a /usr/bin/makeinfo`
 
 
 Note, yaourt required package yaourt to be installed (see [https://archlinux.fr/yaourt-en](https://archlinux.fr/yaourt-en))
