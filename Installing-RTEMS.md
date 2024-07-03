@@ -1,3 +1,5 @@
+
+***
 To use rtems, it is necessary to install the tools needed to build rtems and the relevant board support package onto the stm32nucleoL476RG board.
 
 **It is absolutely necessary to install the rtems toolset using rtems source builder in Linux as my windows installation attempts on Windows 10 Home (Version 10.0.19045 Build 19045) failed at varying points for the rtems versions. I used MSYS2 to install necessary dependencies** 
@@ -27,6 +29,8 @@ Archlinux, by default installs texinfo-5 which is incompatible for building GCC 
 ` pacman -R texinfo`
  `yaourt -S texinfo-legacy`
  `ln -s /usr/bin/makeinfo-4.13a /usr/bin/makeinfo`
+***
+
 
 Note, yaourt required package yaourt to be installed (see [https://archlinux.fr/yaourt-en](https://archlinux.fr/yaourt-en))
 
