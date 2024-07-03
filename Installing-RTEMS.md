@@ -10,7 +10,7 @@ I personally used Arch Linux because it is minimalistic in nature (and small in 
 
 It might make sense to use one from Fedora, Raspbian, Linux Mint, NetBSD as they only need to install packages and not have to change anything else before installation because the documentation of rtems seems to be outdated. However, using any of the recommended versions should work with some tinkering.
 
-Once you are in you can either choose to follow the archlinux install wiki ([https://wiki.archlinux.org/title/installation_guide](https://wiki.archlinux.org/title/installation_guide)), which is very interesting as you will get a good understanding of how the system works through the process and you will get a minimal working installation. The wiki instructions were working as of 03/07/2024.
+In case you choose archlinux, once you are in you can either choose to follow the archlinux install wiki ([https://wiki.archlinux.org/title/installation_guide](https://wiki.archlinux.org/title/installation_guide)), which is very interesting as you will get a good understanding of how the system works through the process and you will get a minimal working installation. The wiki instructions were working as of 03/07/2024.
 
 Alternatively, if you are strapped for time, use 
 `archinstall`
