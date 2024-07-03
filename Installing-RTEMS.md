@@ -16,11 +16,9 @@ and select all the options you want. Note, I was not able to select the linux re
 
 Once you are in, install the required packages listed in RTEMS documentation:
 
-`4.3.2.1. ArchLinux[¶](https://docs.rtems.org/branches/master/user/hosts/posix.html#archlinux)
-
 The following packages are required on a fresh Archlinux 64bit installation:
 
-# pacman -S base-devel gdb xz unzip ncurses git zlib` 
+`pacman -S base-devel gdb xz unzip ncurses git zlib`
 
 **The following instructions to change texinfo seem to be outdated, as the AUR does not seem to have texinfo-legacy anymore and pacman does not let us uninstall texinfo without removing base-devel, which depends on it.  The installation proceeded successfully when ignoring this instruction.**
 
