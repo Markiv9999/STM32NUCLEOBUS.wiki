@@ -33,3 +33,36 @@ Once you are in, install the required packages listed in RTEMS documentation:
 
 Note, yaourt required package yaourt to be installed (see [https://archlinux.fr/yaourt-en](https://archlinux.fr/yaourt-en))
 
+Next, install tool suite of rtems using rtems source builder, follow quick start (https://docs.rtems.org/branches/master/user/start/index.html) till end of 2.4 (but install arm, not sparc). 
+
+Next get latest rtems sources from rtems github/gitlab or FTP server (see https://docs.rtems.org/branches/master/user/start/sources.html). This will have the waf, wscript files and bsp, spec folders along with more folders.
+
+The following instructions are meant to be followed from inside the downloaded rtems source folder.
+From DelfiSpace Github download the stm32l4 bsp and add folder to bsp/arm/.
+Download stm32/4 spec and add to spec/bsp/arm/
+Open spec/cputoolkits/libdebugger.yml. Comment lines pointing to objdbgarm using # (if in doubt see yml file in rtems_build_patches repository).
+The file should be something like:
+***
+* ` b/spec/build/cpukit/libdebugger.yml`
+* `@@ -14,8 +14,8 @@ install-path: ${BSP_LIBDIR}`
+*  `links:`
+*  `- role: build-dependency`
+*    `uid: objdbgaarch64`
+* `+  #- role: build-dependency`
+* `+    #uid: objdbgarm`
+*  `- role: build-dependency`
+*    `uid: objdbgi386`
+*  `- role: build-dependency`
+
+This will stop a libdebugger error from appearing during build. 
+
+Next follow manual BSP install instructions for rtems (2.5.2).
+
+With successful waf build and install stm32l4 bsp is now installed into the tool suite. 
+
+Next follow 2.7 (building an application to make the initial rtems project) 
+
+To run on stm32l4 board follow 9.8.2 and TBD
+
+
+
