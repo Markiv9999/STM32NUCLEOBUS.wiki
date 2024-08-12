@@ -86,6 +86,9 @@ Next use
 This will start the rtems application and you should see your output.
 
 
+Note, the above code does not automatically clear the memory during load. So multiple consecutive loads will consume all the memory and throw a heap corruption error. To avoid this, clear the memory before load through a command or by power cycling the board.
+
+
 
 
 
