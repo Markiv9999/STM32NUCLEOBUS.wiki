@@ -61,8 +61,36 @@ Next follow manual BSP install instructions for rtems (2.5.2).
 With successful waf build and install stm32l4 bsp is now installed into the tool suite. 
 
 Next follow 2.7 (building an application to make the initial rtems project) 
+Important things for building application:
+If using C++, make sure to change waf wscript to include c++ support and change the source file extension to c++. Also ensure that the required files/folders are included properly in the wscript file.
 
-To run on stm32l4 board follow 9.8.2 and TBD
+To run on stm32l4 board use arm-rtems6-gdb from rtems and JLinkGDBServerExe (default config with SWD) from the Jlink server available on rtems website .
+Following instructions were adapted for JLink based on the instructions in 9.2.19 ( [https://docs.rtems.org/branches/master/user/bsps/arm/stm32h7.html] as of date of 12th August 2024):
+
+Connect the device through USB. 
+If using virtualbox ensure that the USB is pushed through to the guest (Click on Devices/USB). 
+Start JLinkGDBServer, select SWD or other compatible option and select your listening port (default 2331)
+
+Go to the build folder of your rtems application.
+Run the following code(replace hello.elf with your compiled and linked binary file):
+`arm-rtems6-gdb 'hello.elf'` 
+This will push your command line interface into gdb.
+
+While inside gdb use `target extended-remote:2331` to connect to listening port 2331 which was selected by JLinkGDBServer.
+
+In another window open the terminal/terminalemu of your choice (say PUTTY) and connect to serial port that the MCU is connected to (/dev/ttyACM0 or similar on Linux, COM11 or similar on Windows).
+
+Next use
+`load`
+`cont`
+This will start the rtems application and you should see your output.
+
+
+
+
+
+
+
 
 
 
