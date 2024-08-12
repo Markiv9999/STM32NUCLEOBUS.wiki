@@ -81,7 +81,7 @@ While inside gdb use `target extended-remote:2331` to connect to listening port 
 In another window open the terminal/terminalemu of your choice (say PUTTY) and connect to serial port that the MCU is connected to (/dev/ttyACM0 or similar on Linux, COM11 or similar on Windows).
 
 Next use
-`load`
+`load` and then
 `cont`
 This will start the rtems application and you should see your output.
 
